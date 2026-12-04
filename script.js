@@ -112,6 +112,10 @@
     var targetName = document.getElementById('targetName');
     if (targetName) { targetName.textContent = doc.name; }
     dlFrame.src = doc.form;
+
+    // iPhoneのSafariなどで埋め込みが空白になる場合の予備リンク
+    var dlLink = document.getElementById('dlFormLink');
+    if (dlLink) { dlLink.setAttribute('href', doc.form.replace(/\?embedded=true$/, '')); }
   }
 
   /* ------------------------------------------------------------------
