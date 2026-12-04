@@ -1,0 +1,139 @@
+/* =========================================================
+   技術紹介ページ（technology.html）専用スタイル
+   2026年12月：PowerPoint画像貼り付け → HTML本文化に伴い追加
+   ※CSPで style-src 'self' のため、<style>タグではなく外部ファイルにしている
+   ========================================================= */
+
+/* ---- ページ内目次 ---- */
+.tech-toc{
+  display:flex; flex-wrap:wrap; gap:0.5rem 0.75rem; justify-content:center;
+  margin:0 auto 4rem; padding:0; list-style:none;
+}
+.tech-toc a{
+  display:inline-block; padding:0.5rem 1rem; border-radius:9999px;
+  border:1px solid var(--gray-200); background:#fff; color:var(--gray-600);
+  font-size:0.9375rem; font-weight:600; transition:border-color .2s, color .2s;
+}
+.tech-toc a:hover{ border-color:var(--blue-600); color:var(--blue-600); }
+
+/* 固定ヘッダー分ずらしてアンカー位置を合わせる */
+.tech-anchor{ scroll-margin-top:7rem; }
+
+/* ---- 見出し・本文 ---- */
+.tech-lead{ text-align:center; color:#374151; font-size:1.125rem; line-height:1.9; max-width:48rem; margin:0 auto 3.5rem; }
+.tech-h3{
+  font-size:1.375rem; font-weight:700; color:var(--gray-900);
+  margin:3.5rem 0 1.25rem; padding-left:0.875rem; position:relative;
+}
+.tech-h3::before{
+  content:""; position:absolute; left:0; top:0.2em; bottom:0.2em; width:4px;
+  border-radius:2px; background:var(--blue-900);
+}
+.tech-h3:first-child{ margin-top:0; }
+.tech-text{ color:#374151; font-size:1rem; line-height:1.9; max-width:52rem; }
+.tech-text p + p{ margin-top:0.75rem; }
+
+/* ---- 工法の特長 ---- */
+.tech-features{ display:grid; gap:1rem; list-style:none; }
+@media (min-width:768px){ .tech-features{ grid-template-columns:repeat(2,1fr); } }
+.tech-feature{
+  display:flex; gap:1rem; align-items:flex-start;
+  background:var(--gray-50); border:1px solid var(--gray-200); border-radius:0.75rem; padding:1.25rem 1.5rem;
+  color:#374151; line-height:1.75;
+}
+.tech-feature-num{
+  flex:0 0 2rem; height:2rem; border-radius:9999px; background:var(--blue-900); color:#fff;
+  display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.9375rem;
+}
+
+/* ---- スタッドボルト 2種類のカード ---- */
+.stud-grid{ display:grid; gap:2rem; }
+@media (min-width:960px){ .stud-grid{ grid-template-columns:repeat(2,1fr); } }
+.stud-card{
+  background:#fff; border:1px solid var(--gray-200); border-radius:0.75rem;
+  padding:2rem 1.5rem; box-shadow:0 4px 12px -6px rgba(15,23,42,0.15); min-width:0;
+}
+.stud-card-title{ text-align:center; font-size:1.25rem; font-weight:700; color:var(--gray-900); line-height:1.5; }
+.stud-card-type{ display:block; margin-top:0.25rem; color:var(--blue-900); font-size:1.0625rem; }
+.stud-card h4{
+  font-size:1rem; font-weight:700; color:var(--gray-900);
+  margin:2rem 0 0.75rem; padding-bottom:0.375rem; border-bottom:1px solid var(--gray-200);
+}
+
+/* ---- 図・写真 ---- */
+.tech-fig{ margin:0; }
+.tech-fig img{ width:100%; height:auto; margin:0 auto; }
+.tech-fig figcaption{ margin-top:0.625rem; font-size:0.875rem; color:var(--gray-500); text-align:center; }
+.tech-fig-narrow img{ max-width:22rem; }
+.tech-fig-small img{ max-width:13rem; }
+.tech-fig-photo img{ max-width:15rem; }
+.tech-fig-mid img{ max-width:36rem; }
+.tech-fig-wide img{ max-width:56rem; }
+.tech-fig-frame img{ border-radius:0.5rem; border:1px solid var(--gray-200); }
+
+/* 文章＋写真の横並び */
+.tech-split{ display:grid; gap:1.5rem; align-items:start; }
+@media (min-width:900px){ .tech-split{ grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:2.5rem; } }
+
+/* 写真を複数並べる */
+.tech-figs{ display:grid; gap:1.5rem; margin-top:1.75rem; }
+@media (min-width:640px){
+  .tech-figs-2{ grid-template-columns:repeat(2,1fr); }
+  .tech-figs-3{ grid-template-columns:repeat(3,1fr); }
+}
+.tech-figs-2 .tech-fig img{ max-width:17rem; }
+.tech-figs-3 .tech-fig img{ max-width:20rem; }
+.tech-figs .tech-fig-wide img{ max-width:56rem; }
+.tech-olist{ list-style:none; margin:0.25rem 0 0.25rem 1em; }
+.tech-figs-label{ font-size:0.9375rem; font-weight:700; color:var(--gray-900); text-align:center; margin-bottom:0.5rem; }
+
+/* ---- 表 ---- */
+.tech-table-block{ margin-top:2.5rem; }
+.tech-table-block:first-child{ margin-top:0; }
+.tech-table-title{ font-size:1rem; font-weight:700; color:var(--gray-900); text-align:center; margin-bottom:0.75rem; }
+.tech-table-unit{ font-size:0.8125rem; color:var(--gray-500); text-align:right; margin-bottom:0.25rem; }
+.tech-table-wrap{ overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--gray-200); border-radius:0.5rem; background:#fff; }
+.tech-table{ border-collapse:collapse; width:100%; font-size:0.9375rem; background:#fff; }
+.tech-table th, .tech-table td{
+  border:1px solid #cbd5e1; padding:0.5rem 0.625rem; text-align:center; vertical-align:middle;
+  font-variant-numeric:tabular-nums;
+}
+.tech-table thead th{ background:#4a72a8; color:#fff; font-weight:700; line-height:1.4; }
+.tech-table .th-sub{ background:#5b80b3; font-size:0.8125rem; font-weight:600; }
+.tech-table tbody th{ background:#f1f5f9; color:var(--gray-900); font-weight:700; white-space:nowrap; }
+.tech-table tr:first-child > *{ border-top:0; }
+.tech-table tr > *:first-child{ border-left:0; }
+.tech-table tr > *:last-child{ border-right:0; }
+.tech-table tbody tr:last-child > *{ border-bottom:0; }
+.tech-table thead tr:last-child > *{ border-bottom:1px solid #cbd5e1; }
+.tech-table .nowrap{ white-space:nowrap; }
+/* 列が多い表はスマホで横スクロール */
+.tech-table-wide{ min-width:40rem; }
+.tech-table-dim{ font-size:0.8125rem; }
+.tech-table-dim th, .tech-table-dim td{ padding:0.375rem 0.3125rem; }
+.tech-table-narrow{ max-width:32rem; margin-left:auto; margin-right:auto; }
+.tech-table-mid{ max-width:44rem; margin-left:auto; margin-right:auto; }
+
+/* 形状寸法表（2種類を横並び） */
+.dim-grid{ display:grid; gap:2rem; }
+/* M20は12列・M22は9列なので幅を4:3で配分 */
+@media (min-width:1024px){ .dim-grid{ grid-template-columns:minmax(0,4fr) minmax(0,3fr); } }
+.tech-table-dim thead th{ white-space:nowrap; }
+.dim-item{ min-width:0; }
+.dim-label{ font-weight:700; color:var(--blue-900); margin-bottom:0.25rem; }
+.dim-item .tech-table-unit{ margin-top:-1.5rem; }
+
+/* すべり試験：写真＋表 */
+.tech-slip{ display:grid; gap:2rem; align-items:center; margin-top:1.75rem; }
+@media (min-width:768px){ .tech-slip{ grid-template-columns:minmax(0,2fr) minmax(0,3fr); } }
+
+@media (max-width:767px){
+  .tech-lead{ font-size:1rem; text-align:left; }
+  .tech-h3{ font-size:1.25rem; }
+  .stud-card{ padding:1.5rem 1rem; }
+  .tech-toc{ justify-content:flex-start; margin-bottom:3rem; }
+  .tech-toc a{ font-size:0.875rem; padding:0.375rem 0.875rem; }
+}
+
+/* 図のリンク（クリック／タップで原寸表示） */
+.tech-fig a{ display:block; cursor:zoom-in; }

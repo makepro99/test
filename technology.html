@@ -10,33 +10,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>技術紹介｜摩擦接合用スタッドボルト研究会</title>
 <link rel="stylesheet" href="style.css">
-<style>
-  /* 技術紹介資料：PowerPointをページ画像としてそのまま表示 */
-  .tech-images {
-    width: 100%;
-    max-width: 900px;
-    margin: 0 auto;
-  }
-  .tech-page {
-    margin: 0;
-  }
-  .tech-page + .tech-page {
-    margin-top: 32px;
-  }
-  .tech-img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-  }
-  @media (max-width: 767px) {
-    .tech-page + .tech-page {
-      margin-top: 20px;
-    }
-  }
-</style>
+<link rel="stylesheet" href="technology.css">
 </head>
 <body>
 
@@ -53,6 +27,8 @@
           <a href="activities.html" class="nav-link">活動内容</a>
           <a href="technology.html" class="nav-link active">技術紹介</a>
           <a href="projects.html" class="nav-link">施工事例</a>
+          <a href="certification.html" class="nav-link">技能認定</a>
+          <a href="apply.html" class="nav-link">試験申込</a>
           <a href="downloads.html" class="nav-link">資料ダウンロード</a>
           <a href="contact.html" class="nav-link">入会・お問い合わせ</a>
         </div>
@@ -72,6 +48,8 @@
         <a href="activities.html" class="mobile-link">活動内容</a>
         <a href="technology.html" class="mobile-link">技術紹介</a>
         <a href="projects.html" class="mobile-link">施工事例</a>
+        <a href="certification.html" class="mobile-link">技能認定</a>
+        <a href="apply.html" class="mobile-link">試験申込</a>
         <a href="downloads.html" class="mobile-link">資料ダウンロード</a>
         <a href="contact.html" class="mobile-link">入会・お問い合わせ</a>
       </div>
@@ -96,24 +74,349 @@
       </div>
     </section>
 
-    <!-- Content: Images only -->
+    <!-- =========================================================
+         技術紹介本文（2026年12月 HTML化）
+         原本：技術紹介PowerPoint（全6ページ）
+         図・写真は images/tech/ に、原本から切り出したものを格納
+         ========================================================= -->
+
+    <!-- 1. 工法の概要・特長 -->
     <section class="section section-white">
       <div class="container">
-        <div class="tech-images">
-          <figure class="tech-page">
-            <img src="images/technology-page-01.png" alt="技術紹介資料 1~2ページ目" class="tech-img" loading="eager" decoding="async">
+        <h2 class="section-title reveal">摩擦接合用スタッドボルトを用いた<br>片面当て板補強工法</h2>
+        <p class="tech-lead reveal">
+          摩擦接合用スタッドボルトは、摩擦接合に適用できる片面施工用のスタッドボルトです。<br>
+          既設鋼構造物の部材接合や、腐食・疲労損傷の当て板補強に適用できます。
+        </p>
+
+        <ul class="tech-toc reveal" aria-label="ページ内目次">
+          <li><a href="#features">工法の特長</a></li>
+          <li><a href="#stud">スタッドボルト</a></li>
+          <li><a href="#nut">ナット・座金</a></li>
+          <li><a href="#welding">上向き溶接システム</a></li>
+          <li><a href="#tests">性能確認試験</a></li>
+        </ul>
+
+        <h3 class="tech-h3 tech-anchor reveal" id="features">工法の特長</h3>
+        <ul class="tech-features reveal">
+          <li class="tech-feature"><span class="tech-feature-num">1</span><span>閉鎖断面や部材裏面に舗装・コンクリートがある部材の補強を片面からのみで施工可能</span></li>
+          <li class="tech-feature"><span class="tech-feature-num">2</span><span>孔あけが不要なため既設部材を傷つけず耐力低下がない</span></li>
+          <li class="tech-feature"><span class="tech-feature-num">3</span><span>強度等級は、8T（M20）・6T（M22）の2種類のラインアップ</span></li>
+          <li class="tech-feature"><span class="tech-feature-num">4</span><span>高力ボルト用締結工具により、所定のボルト軸力を確実に導入できる</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. スタッドボルト -->
+    <section class="section section-gray">
+      <div class="container">
+        <h2 class="section-title tech-anchor reveal" id="stud">スタッドボルト</h2>
+
+        <div class="stud-grid">
+          <!-- M20 -->
+          <article class="stud-card reveal">
+            <h3 class="stud-card-title">トルシア形高力スタッドボルト<span class="stud-card-type">（D8T・DS8T　M20）</span></h3>
+
+            <h4>接合構造例</h4>
+            <figure class="tech-fig tech-fig-narrow">
+              <img src="images/tech/stud-d8t-joint.png" alt="M20スタッドボルトの接合構造例。母材と補強板をスタッドボルト・M27用座金・M20用座金（特殊）・ナットで接合する断面図" width="750" height="833" loading="lazy" decoding="async">
+            </figure>
+
+            <h4>スタッドボルト・ナット・座金セット</h4>
+            <figure class="tech-fig">
+              <img src="images/tech/stud-d8t-set.jpg" alt="(a) 高強度スタッドボルト D8T M20 と (b) 高強度スタッドボルト DS8T M20 のナット・座金セット写真" width="850" height="375" loading="lazy" decoding="async">
+            </figure>
+
+            <h4>スタッドボルトの形状寸法</h4>
+            <figure class="tech-fig tech-fig-mid">
+              <img src="images/tech/stud-d8t-shape.png" alt="M20スタッドボルトの外観写真と形状寸法図（軸部・ねじ部・破断溝・スタッド溶接部、φD・φB・WA・L・L1・s・h）" width="896" height="617" loading="lazy" decoding="async">
+            </figure>
+          </article>
+
+          <!-- M22 -->
+          <article class="stud-card reveal">
+            <h3 class="stud-card-title">高強度スタッドボルト<span class="stud-card-type">（D6T　M22）</span></h3>
+
+            <h4>接合構造例</h4>
+            <figure class="tech-fig tech-fig-narrow">
+              <img src="images/tech/stud-d6t-joint.png" alt="M22スタッドボルトの接合構造例。母材と補強板をM22スタッドボルト・M30用座金・M22用座金・ナットで接合する断面図" width="813" height="663" loading="lazy" decoding="async">
+            </figure>
+
+            <h4>スタッドボルト・ナット・座金セット</h4>
+            <figure class="tech-fig tech-fig-small">
+              <img src="images/tech/stud-d6t-set.jpg" alt="(c) 高強度スタッドボルト D6T M22 のナット・座金セット写真" width="408" height="375" loading="lazy" decoding="async">
+            </figure>
+
+            <h4>スタッドボルトの形状寸法</h4>
+            <figure class="tech-fig tech-fig-mid">
+              <img src="images/tech/stud-d6t-shape.png" alt="M22スタッドボルトの外観写真と形状寸法図（軸部・ねじ部・スタッド溶接部、φD・WA・L・L1・s）" width="717" height="634" loading="lazy" decoding="async">
+            </figure>
+          </article>
+        </div>
+
+        <div class="tech-table-block reveal">
+          <p class="tech-table-title">スタッドボルトの形状寸法</p>
+          <div class="dim-grid">
+            <div class="dim-item">
+              <p class="dim-label">D8T・DS8T　M20</p>
+              <p class="tech-table-unit">単位：mm</p>
+              <div class="tech-table-wrap">
+                <table class="tech-table tech-table-dim">
+                  <thead>
+                    <tr>
+                      <th rowspan="2">ねじの<br>呼び</th>
+                      <th rowspan="2">呼び<br>長さL</th>
+                      <th colspan="2">φD</th>
+                      <th colspan="2">L1</th>
+                      <th>WA</th>
+                      <th>h</th>
+                      <th colspan="2">B</th>
+                      <th colspan="2">s</th>
+                    </tr>
+                    <tr>
+                      <th class="th-sub">基準<br>寸法</th><th class="th-sub">許容差</th>
+                      <th class="th-sub">基準<br>寸法</th><th class="th-sub">許容差</th>
+                      <th class="th-sub">(参考)</th>
+                      <th class="th-sub">(参考)</th>
+                      <th class="th-sub">基準<br>寸法</th><th class="th-sub">許容差</th>
+                      <th class="th-sub">基準<br>寸法</th><th class="th-sub">許容差</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><th rowspan="9">M20</th><td>90</td><td rowspan="9">20</td><td rowspan="9" class="nowrap">+0.8<br>−0.4</td><td>94</td><td rowspan="9" class="nowrap">±0.5</td><td rowspan="9">4.0</td><td rowspan="9">15.5</td><td rowspan="9">14.1</td><td rowspan="9" class="nowrap">±0.3</td><td rowspan="9">35</td><td rowspan="9" class="nowrap">+6<br>−0</td></tr>
+                    <tr><td>85</td><td>89</td></tr>
+                    <tr><td>80</td><td>84</td></tr>
+                    <tr><td>75</td><td>79</td></tr>
+                    <tr><td>70</td><td>74</td></tr>
+                    <tr><td>65</td><td>69</td></tr>
+                    <tr><td>60</td><td>64</td></tr>
+                    <tr><td>55</td><td>59</td></tr>
+                    <tr><td>50</td><td>54</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="dim-item">
+              <p class="dim-label">D6T　M22</p>
+              <p class="tech-table-unit">単位：mm</p>
+              <div class="tech-table-wrap">
+                <table class="tech-table tech-table-dim">
+                  <thead>
+                    <tr>
+                      <th rowspan="2">ねじの<br>呼び</th>
+                      <th rowspan="2">呼び<br>長さL</th>
+                      <th colspan="2">φD</th>
+                      <th colspan="2">L1</th>
+                      <th>WA</th>
+                      <th colspan="2">s</th>
+                    </tr>
+                    <tr>
+                      <th class="th-sub">基準<br>寸法</th><th class="th-sub">許容差</th>
+                      <th class="th-sub">基準<br>寸法</th><th class="th-sub">許容差</th>
+                      <th class="th-sub">(参考)</th>
+                      <th class="th-sub">基準<br>寸法</th><th class="th-sub">許容差</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><th rowspan="9">M22</th><td>95</td><td rowspan="9">19</td><td rowspan="9" class="nowrap">±0.3</td><td>100</td><td rowspan="9" class="nowrap">±0.4</td><td rowspan="9">5</td><td rowspan="9">43</td><td rowspan="9" class="nowrap">+4<br>−0</td></tr>
+                    <tr><td>90</td><td>95</td></tr>
+                    <tr><td>85</td><td>90</td></tr>
+                    <tr><td>80</td><td>85</td></tr>
+                    <tr><td>75</td><td>80</td></tr>
+                    <tr><td>70</td><td>75</td></tr>
+                    <tr><td>65</td><td>70</td></tr>
+                    <tr><td>60</td><td>65</td></tr>
+                    <tr><td>55</td><td>60</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tech-table-block reveal">
+          <p class="tech-table-title">スタッドボルトの機械的性質</p>
+          <div class="tech-table-wrap">
+            <table class="tech-table tech-table-wide">
+              <thead>
+                <tr>
+                  <th>スタッド<br>種別</th>
+                  <th>ねじの<br>呼び</th>
+                  <th>引張耐力<br>(N/mm²)</th>
+                  <th>せん断耐力<br>(N/mm²)</th>
+                  <th>引張強さ<br>(N/mm²)</th>
+                  <th>最小<br>引張荷重<br>(kN)</th>
+                  <th>伸び<br>(%)</th>
+                  <th>絞り<br>(%)</th>
+                  <th>硬さ<br>(HRC)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th>D8T</th><td rowspan="2">M20</td><td rowspan="2" class="nowrap">640以上</td><td rowspan="2" class="nowrap">460以上</td><td rowspan="2" class="nowrap">800～1000</td><td rowspan="2">196</td><td rowspan="2" class="nowrap">16以上</td><td rowspan="2" class="nowrap">45以上</td><td rowspan="2" class="nowrap">18～31</td></tr>
+                <tr><th>DS8T</th></tr>
+                <tr><th>D6T</th><td>M22</td><td class="nowrap">460以上</td><td class="nowrap">329以上</td><td class="nowrap">570以上</td><td>162</td><td class="nowrap">14以上</td><td></td><td>－</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ナット・座金 -->
+    <section class="section section-white">
+      <div class="container">
+        <h2 class="section-title tech-anchor reveal" id="nut">ナット・座金</h2>
+
+        <div class="tech-table-block tech-table-mid reveal">
+          <p class="tech-table-title">ナットの機械的性質</p>
+          <div class="tech-table-wrap">
+            <table class="tech-table">
+              <thead><tr><th>機械的性質による種類</th><th>硬さ(HRC)</th><th>保証荷重</th></tr></thead>
+              <tbody><tr><th>F10</th><td class="nowrap">20～35</td><td>スタッドボルト最小引張荷重に同じ</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tech-table-block tech-table-narrow reveal">
+          <p class="tech-table-title">座金の機械的性質</p>
+          <div class="tech-table-wrap">
+            <table class="tech-table">
+              <thead><tr><th>機械的性質による種類</th><th>硬さ(HRC)</th></tr></thead>
+              <tbody><tr><th>F35</th><td class="nowrap">35～45</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. スタッド上向き溶接システム -->
+    <section class="section section-gray">
+      <div class="container">
+        <h2 class="section-title tech-anchor reveal" id="welding">スタッド上向き溶接システム</h2>
+
+        <h3 class="tech-h3 reveal">テンプレート方式</h3>
+        <div class="tech-split reveal">
+          <div class="tech-text">
+            <p>テンプレート方式システムは、</p>
+            <ol class="tech-olist">
+              <li>①上向きスタッド溶接装置</li>
+              <li>②テンプレート</li>
+              <li>③溶接条件モニタリング</li>
+            </ol>
+            <p>から構成されます。</p>
+            <p>本システムにより、上向き姿勢でM20スタッド溶接の安定した品質および出来形を確保することができ、施工時の電流・電圧・アーク時間などの合否判定と記録も可能です。</p>
+          </div>
+          <figure class="tech-fig tech-fig-frame">
+            <!-- 施工写真（作業員あり）：掲載許諾確認中のため現行の写真をそのまま使用 -->
+            <img src="images/tech/weld-template.jpg" alt="テンプレート方式による上向きスタッド溶接の状況写真。テンプレート、上向きスタッド溶接装置、スタッドボルトを示す" width="1208" height="638" loading="lazy" decoding="async">
           </figure>
-          <figure class="tech-page reveal">
-            <img src="images/technology-page-03.png" alt="技術紹介資料 3ページ目" class="tech-img" loading="lazy" decoding="async">
+        </div>
+
+        <h3 class="tech-h3 reveal">吸着ガン方式</h3>
+        <div class="tech-split reveal">
+          <div class="tech-text">
+            <p>吸着ガン方式システムは、ガン本体に取り付けた電磁石により、鋼板面に対してガンを垂直にかつ安定した状態で固定する形でのスタッド溶接を可能としたシステムです。</p>
+            <p>これにより、上向き姿勢でM22スタッド溶接の安定した品質および出来形を確保することができます。</p>
+            <p>また、D8T・DS8T同様、施工時の電流・溶接時間・短絡・スタッドの引上げ・押し込みなどの合否判定と記録も可能です。</p>
+          </div>
+          <figure class="tech-fig tech-fig-frame">
+            <img src="images/tech/weld-gun.jpg" alt="吸着ガン方式による上向きスタッド溶接の状況写真。吸着ガンとスタッドボルトを示す" width="1162" height="641" loading="lazy" decoding="async">
           </figure>
-          <figure class="tech-page reveal">
-            <img src="images/technology-page-04.png" alt="技術紹介資料 4ページ目" class="tech-img" loading="lazy" decoding="async">
+        </div>
+
+        <h3 class="tech-h3 reveal">機器接続構成図例</h3>
+        <div class="tech-figs reveal">
+          <figure class="tech-fig tech-fig-wide tech-fig-frame">
+            <a href="images/tech/conn-template.png" target="_blank" rel="noopener" title="クリックで拡大表示"><img src="images/tech/conn-template.png" alt="テンプレート方式の機器接続構成図。4トントラックの発電機から3相AC200Vで2トントラックの溶接機へ、溶接機からウェルドケーブル・アースケーブル・溶接ガン制御ケーブルで鋼床版下の専用テンプレート・特殊溶接ガンへ接続し、モニタリング装置で電圧検出線とガン移動量センサケーブルを計測する" width="1959" height="1041" loading="lazy" decoding="async"></a>
           </figure>
-          <figure class="tech-page reveal">
-            <img src="images/technology-page-05.png" alt="技術紹介資料 5ページ目" class="tech-img" loading="lazy" decoding="async">
+          <figure class="tech-fig tech-fig-wide tech-fig-frame">
+            <a href="images/tech/conn-gun.png" target="_blank" rel="noopener" title="クリックで拡大表示"><img src="images/tech/conn-gun.png" alt="吸着ガン方式の機器接続構成図。4トントラックの発電機から3相AC200Vで2トントラックの溶接機へ、溶接機から鋼床版下の吸着ガンへ接続し、モニタリング装置搭載車（ライトバンなど）でスタッド変位計測ケーブル・溶接ガン制御ケーブルを接続する" width="2033" height="1170" loading="lazy" decoding="async"></a>
           </figure>
-          <figure class="tech-page reveal">
-            <img src="images/technology-page-06.png" alt="技術紹介資料 6ページ目" class="tech-img" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 性能確認試験 -->
+    <section class="section section-white">
+      <div class="container">
+        <h2 class="section-title tech-anchor reveal" id="tests">性能確認試験</h2>
+
+        <!-- 5-1 溶接施工試験 -->
+        <h3 class="tech-h3 reveal">溶接施工試験</h3>
+        <div class="tech-text reveal">
+          <p>引張試験により、所定の引張強さを確保しつつ、スタッド溶接部で破断せずスタッドねじ部または軸部で破断することを確認しています。</p>
+          <p>また、曲げ試験により、ハンマー打撃で15°まで曲げても、溶接部に割れなどの欠陥は発生しないことを確認しています。</p>
+        </div>
+        <div class="tech-figs tech-figs-2 reveal">
+          <figure class="tech-fig">
+            <img src="images/tech/test-tensile.jpg" alt="溶接施工試験の引張試験後の試験体写真。ねじ部・軸部で破断している" width="592" height="1042" loading="lazy" decoding="async">
+            <figcaption>引張試験</figcaption>
+          </figure>
+          <figure class="tech-fig">
+            <img src="images/tech/test-bend.jpg" alt="溶接施工試験の曲げ試験の写真。ハンマー打撃で15°まで曲げた状況" width="575" height="1042" loading="lazy" decoding="async">
+            <figcaption>曲げ試験</figcaption>
+          </figure>
+        </div>
+
+        <!-- 5-2 すべり試験 -->
+        <h3 class="tech-h3 reveal">すべり試験</h3>
+        <div class="tech-text reveal">
+          <p>すべり試験より、高力ボルト摩擦接合と同等の継手耐力を有することを確認しています。</p>
+          <p>連結板側のボルト孔には拡大孔を採用していますが、すべり係数μ＝0.4以上を満足できます。</p>
+        </div>
+        <div class="tech-slip reveal">
+          <figure class="tech-fig tech-fig-photo">
+            <img src="images/tech/slip-test.jpg" alt="すべり試験の状況写真" width="588" height="750" loading="lazy" decoding="async">
+            <figcaption>すべり試験状況</figcaption>
+          </figure>
+          <div>
+            <p class="tech-table-title">すべり試験結果</p>
+            <div class="tech-table-wrap">
+              <table class="tech-table">
+                <thead><tr><th>試験体</th><th>すべり荷重<br>(kN)</th><th>すべり係数<br>μ</th></tr></thead>
+                <tbody>
+                  <tr><th>No.1</th><td>118.0</td><td>0.67</td></tr>
+                  <tr><th>No.2</th><td>95.4</td><td>0.46</td></tr>
+                  <tr><th>No.3</th><td>90.8</td><td>0.55</td></tr>
+                  <tr><th>平均値</th><td>101.4</td><td>0.56</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5-3 引張試験 -->
+        <h3 class="tech-h3 reveal">引張試験</h3>
+        <div class="tech-text reveal">
+          <p>引張試験より、母板中央部に断面欠損（幅100×深さ4×長さ100mm）を模擬した部材を当て板補修すると、健全時レベルまで耐荷性能が回復します。</p>
+        </div>
+        <div class="tech-figs tech-figs-3 reveal">
+          <figure class="tech-fig">
+            <img src="images/tech/tensile-specimen.jpg" alt="当て板補修した試験体の引張試験状況写真" width="604" height="429" loading="lazy" decoding="async">
+            <figcaption>引張試験</figcaption>
+          </figure>
+          <figure class="tech-fig">
+            <a href="images/tech/tensile-graph.png" target="_blank" rel="noopener" title="クリックで拡大表示"><img src="images/tech/tensile-graph.png" alt="荷重と相対変位の関係グラフ。高力スタッドボルト当て板は母板耐力（総断面）付近まで荷重が上昇し、高力ボルトの母板耐力（純断面）を上回る" width="742" height="625" loading="lazy" decoding="async"></a>
+            <figcaption>荷重－相対変位の関係</figcaption>
+          </figure>
+          <figure class="tech-fig">
+            <img src="images/tech/tensile-fracture.jpg" alt="引張試験後の破断状況写真。上：高力スタッド当て板、下：高力ボルト当て板" width="604" height="738" loading="lazy" decoding="async">
+            <figcaption>破断状況</figcaption>
+          </figure>
+        </div>
+
+        <!-- 5-4 疲労試験 -->
+        <h3 class="tech-h3 reveal">疲労試験</h3>
+        <div class="tech-text reveal">
+          <p>疲労試験より、高力スタッドボルトで当て板補強したスタッド溶接部の疲労耐久性を検証しています。</p>
+          <p>S-N図より、当て板補強したスタッド溶接部の疲労強度は、スタッドままに比べて、疲労強度が2等級向上します。</p>
+        </div>
+        <div class="tech-figs reveal">
+          <figure class="tech-fig tech-fig-wide">
+            <a href="images/tech/fatigue-photos.jpg" target="_blank" rel="noopener" title="クリックで拡大表示"><img src="images/tech/fatigue-photos.jpg" alt="スタッド疲労試験（曲げ疲労・引張疲労）の試験装置写真と、スタッドまま・当て板補強の疲労き裂の写真" width="1580" height="708" loading="lazy" decoding="async"></a>
+          </figure>
+          <figure class="tech-fig tech-fig-wide">
+            <a href="images/tech/fatigue-sn.png" target="_blank" rel="noopener" title="クリックで拡大表示"><img src="images/tech/fatigue-sn.png" alt="S-N図。スタッドままはJSSC E等級程度、当て板補強はJSSC C等級程度の疲労強度を示す" width="1921" height="1316" loading="lazy" decoding="async"></a>
           </figure>
         </div>
       </div>
@@ -130,6 +433,8 @@
         <a href="activities.html" class="footer-link">活動内容</a>
         <a href="technology.html" class="footer-link">技術紹介</a>
         <a href="projects.html" class="footer-link">施工事例</a>
+        <a href="certification.html" class="footer-link">技能認定</a>
+        <a href="apply.html" class="footer-link">試験申込</a>
         <a href="downloads.html" class="footer-link">資料ダウンロード</a>
         <a href="contact.html" class="footer-link">入会・お問い合わせ</a>
         <a href="privacy.html" class="footer-link">個人情報・免責事項・著作権</a>

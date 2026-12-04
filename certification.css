@@ -1,0 +1,245 @@
+/* =========================================================
+   技能認定ページ（certification.html）専用スタイル
+   technology.css の部品（tech-toc / tech-h3 / tech-table 等）を流用し、
+   このページだけで使う部品をここに追加している
+   ※CSPで style-src 'self' のため外部ファイルにしている
+   ========================================================= */
+
+.pc-only{ display:none; }
+@media (min-width:768px){ .pc-only{ display:inline; } }
+
+.cert-note{ margin-top:0.75rem; font-size:0.875rem; color:var(--gray-500); line-height:1.7; }
+.tech-table-mid + .cert-note{ max-width:44rem; margin-left:auto; margin-right:auto; }
+.cert-center{ text-align:center; color:#374151; margin-top:1.5rem; line-height:1.8; }
+
+/* 冒頭の見出し（2行）：スマホでも各行を改行させない
+   1行目「摩擦接合用スタッドボルト」が12文字なので、画面幅から左右余白(3rem)を引いた幅÷12.6を上限に自動縮小 */
+.cert-title{
+  font-size:min(2.25rem, calc((100vw - 3rem) / 12.6));
+  white-space:nowrap;
+}
+
+/* 見出し下のサブタイトル（正式な試験名称）
+   ・見出しと同じ太さ・大きさ（2.25rem）、黒みのある赤で目立たせる
+   ・どの端末でも改行させず1行に収める：
+     文字幅は約10.5文字分なので、画面幅から左右余白(3rem)を引いた幅÷10.5を上限に自動縮小 */
+.cert-subtitle{
+  display:block; margin-top:0.75rem;
+  font-size:min(2.25rem, calc((100vw - 3rem) / 10.5));
+  font-weight:700; line-height:1.2; color:#9b1c1c;
+  white-space:nowrap;
+}
+
+/* 制度を設けた理由（工法の特長と同じ部品） */
+.cert-reasons{ margin-top:1.5rem; }
+.cert-reasons strong{ color:var(--gray-900); }
+
+/* 見出し列を左寄せにした2列表 */
+.cert-table-left th{ width:11rem; text-align:left; }
+.cert-table-left td{ text-align:left; line-height:1.7; }
+.cert-th-left{ text-align:left !important; }
+
+/* 講習区分 */
+.cert-kinds{ display:grid; gap:1rem; }
+@media (min-width:768px){ .cert-kinds{ grid-template-columns:repeat(3,1fr); } }
+.cert-kind{
+  background:#fff; border:1px solid var(--gray-200); border-top:4px solid var(--blue-900);
+  border-radius:0.5rem; padding:1.25rem 1.5rem; color:#374151; line-height:1.75;
+}
+.cert-kind-name{ font-size:1.125rem; font-weight:700; color:var(--blue-900); margin-bottom:0.375rem; }
+
+/* 受講資格（番号付きチェックリスト） */
+.cert-checklist{
+  counter-reset:cert; list-style:none; margin-top:1rem; display:grid; gap:0.75rem; max-width:52rem;
+}
+.cert-checklist li{
+  counter-increment:cert; position:relative; background:#fff; border:1px solid var(--gray-200);
+  border-radius:0.5rem; padding:0.875rem 1rem 0.875rem 3.25rem; color:#374151; line-height:1.7;
+}
+.cert-checklist li::before{
+  content:counter(cert); position:absolute; left:1rem; top:0.875rem;
+  width:1.5rem; height:1.5rem; border-radius:9999px; background:var(--blue-900); color:#fff;
+  font-size:0.8125rem; font-weight:700; display:flex; align-items:center; justify-content:center;
+}
+
+/* 当日の流れ（横並びの矢羽根、スマホは縦） */
+.cert-flow{ list-style:none; display:grid; gap:0.75rem; }
+@media (min-width:960px){ .cert-flow{ grid-template-columns:repeat(5,1fr); gap:0; } }
+.cert-flow li{
+  position:relative; background:var(--gray-50); border:1px solid var(--gray-200);
+  border-radius:0.5rem; padding:1rem 1.25rem; display:flex; flex-direction:column; gap:0.5rem;
+}
+@media (min-width:960px){
+  .cert-flow li{ border-radius:0; padding:1rem 1.25rem 1rem 1.75rem; }
+  .cert-flow li:first-child{ border-radius:0.5rem 0 0 0.5rem; padding-left:1.25rem; }
+  .cert-flow li:last-child{ border-radius:0 0.5rem 0.5rem 0; }
+  .cert-flow li + li{ border-left:0; }
+  .cert-flow li:not(:last-child)::after{
+    content:""; position:absolute; right:-0.6rem; top:50%; z-index:1;
+    width:1.1rem; height:1.1rem; background:var(--gray-50);
+    border-top:1px solid var(--gray-200); border-right:1px solid var(--gray-200);
+    transform:translateY(-50%) rotate(45deg);
+  }
+}
+.cert-flow-head{ font-weight:700; color:var(--blue-900); display:flex; flex-direction:column; }
+.cert-flow-head small{ font-size:0.8125rem; font-weight:600; color:var(--gray-500); }
+.cert-flow-body{ font-size:0.9375rem; color:#374151; line-height:1.7; }
+
+/* 判定基準表：判定基準列は左寄せ */
+.cert-judge td:nth-last-child(2){ text-align:left; line-height:1.7; }
+.cert-judge tbody th{ white-space:normal; }
+
+/* 不合格時・資格の消失などの箇条書き */
+.cert-points{ list-style:none; display:grid; gap:0.625rem; max-width:52rem; }
+.cert-points li{ position:relative; padding-left:1.25rem; color:#374151; line-height:1.8; }
+.cert-points li::before{
+  content:""; position:absolute; left:0.25rem; top:0.75em; width:0.375rem; height:0.375rem;
+  border-radius:9999px; background:var(--blue-900);
+}
+.cert-points strong{ color:var(--gray-900); }
+
+/* 申込の流れ（ステップ） */
+.cert-steps{ list-style:none; display:grid; gap:1rem; margin-bottom:3.5rem; }
+@media (min-width:640px){ .cert-steps{ grid-template-columns:repeat(2,1fr); } }
+@media (min-width:1024px){ .cert-steps{ grid-template-columns:repeat(3,1fr); } }
+.cert-steps li{
+  background:var(--gray-50); border:1px solid var(--gray-200); border-radius:0.75rem;
+  padding:1.25rem 1.5rem; color:#374151; line-height:1.7; font-size:0.9375rem;
+}
+.cert-step-num{
+  display:inline-flex; align-items:center; justify-content:center; width:2rem; height:2rem;
+  border-radius:9999px; background:var(--blue-900); color:#fff; font-weight:700; margin-bottom:0.5rem;
+}
+.cert-step-title{ font-weight:700; color:var(--gray-900); font-size:1.0625rem; margin-bottom:0.25rem; }
+
+/* 必要書類・受講料の2列 */
+.cert-two{ display:grid; gap:2.5rem; }
+@media (min-width:900px){ .cert-two{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.cert-two .tech-h3{ margin-top:0; }
+/* スマホで表が画面幅を押し広げないよう、列の最小幅を0にし見出しセルも折り返す */
+.cert-two > div{ min-width:0; }
+.cert-two .tech-table tbody th{ white-space:normal; }
+
+/* ページ上部の「申請書類ダウンロード」ボタン */
+.cert-top-actions{ display:flex; flex-direction:column; align-items:center; gap:0.5rem; margin:-1.5rem auto 2.5rem; }
+.cert-dl-btn{
+  display:inline-flex; align-items:center; gap:0.5rem; padding:0.875rem 1.75rem; border-radius:0.5rem;
+  background:var(--blue-900); color:#fff; font-weight:700; transition:background-color .2s;
+}
+.cert-dl-btn:hover{ background:var(--blue-950); }
+.cert-dl-btn:focus-visible{ outline:3px solid var(--blue-400); outline-offset:2px; }
+.cert-top-note{ font-size:0.8125rem; color:var(--gray-500); }
+
+/* 受講証・有効期限のカード */
+.cert-cards{ display:grid; gap:1.25rem; margin-bottom:1rem; }
+@media (min-width:900px){ .cert-cards{ grid-template-columns:repeat(3,1fr); } }
+.cert-card{
+  background:#fff; border:1px solid var(--gray-200); border-radius:0.75rem; padding:1.5rem;
+  color:#374151; line-height:1.8; box-shadow:0 4px 12px -6px rgba(15,23,42,0.15);
+}
+.cert-card-title{ font-size:1.125rem; font-weight:700; color:var(--blue-900); margin-bottom:0.5rem; }
+
+/* よくある質問（details/summary：JS不要） */
+.cert-faq{ display:grid; gap:0.75rem; }
+.cert-faq-item{ background:#fff; border:1px solid var(--gray-200); border-radius:0.5rem; }
+.cert-faq-item summary{
+  cursor:pointer; list-style:none; padding:1rem 3rem 1rem 1.25rem; position:relative;
+  font-weight:700; color:var(--gray-900); line-height:1.6;
+}
+.cert-faq-item summary::-webkit-details-marker{ display:none; }
+.cert-faq-item summary::before{ content:"Q. "; color:var(--blue-600); }
+.cert-faq-item summary::after{
+  content:"+"; position:absolute; right:1.25rem; top:50%; transform:translateY(-50%);
+  font-size:1.25rem; color:var(--gray-500);
+}
+.cert-faq-item[open] summary::after{ content:"−"; }
+.cert-faq-item p{ padding:0 1.25rem 1.25rem 1.25rem; color:#374151; line-height:1.8; }
+.cert-faq-item p::before{ content:"A. "; font-weight:700; color:var(--gray-500); }
+
+/* =========================================================
+   試験申込ページ（apply.html）用：certification.css を共用
+   ========================================================= */
+.apply-bank{
+  max-width:44rem; margin:0 auto 2.5rem; background:#fff; border:2px solid var(--blue-900);
+  border-radius:0.75rem; padding:1.5rem 1.75rem; box-shadow:0 6px 16px -8px rgba(15,23,42,0.25);
+}
+.apply-bank-test{
+  background:#fef2f2; border:1px solid #fecaca; color:#9b1c1c; font-weight:700; font-size:0.9375rem;
+  border-radius:0.375rem; padding:0.5rem 0.75rem; margin-bottom:1rem; text-align:center;
+}
+.apply-bank-list{ display:grid; gap:0; }
+.apply-bank-list > div{ display:grid; grid-template-columns:7rem minmax(0,1fr); gap:1rem; padding:0.75rem 0; border-bottom:1px solid var(--gray-200); }
+.apply-bank-list > div:last-child{ border-bottom:0; }
+.apply-bank-list dt{ font-weight:700; color:var(--gray-500); }
+.apply-bank-list dd{ font-weight:700; color:var(--gray-900); overflow-wrap:anywhere; }
+.apply-bank-list small{ font-weight:400; color:var(--gray-500); }
+.apply-bank-num{ font-size:1.375rem; letter-spacing:0.08em; font-variant-numeric:tabular-nums; }
+@media (max-width:480px){
+  .apply-bank{ padding:1.25rem 1rem; }
+  .apply-bank-list > div{ grid-template-columns:5.5rem minmax(0,1fr); gap:0.75rem; }
+}
+.apply-points{ margin:1.5rem auto 0; }
+.apply-strong{ color:#9b1c1c; }
+.apply-doc-table tbody th{ text-align:left; white-space:normal; min-width:14rem; }
+.apply-doc-table td{ white-space:nowrap; }
+.apply-doc-table td small{ display:block; font-size:0.75rem; color:var(--gray-500); }
+.apply-doc-table th small{ display:block; font-size:0.75rem; font-weight:400; color:var(--gray-500); }
+.apply-cards{ margin-top:2.5rem; }
+.apply-form-box{
+  max-width:44rem; margin:0 auto; text-align:center; background:#fff; border:1px solid var(--gray-200);
+  border-radius:0.75rem; padding:2rem 1.5rem; color:#374151; line-height:1.8;
+}
+.apply-form-box .cert-points{ text-align:left; }
+.apply-form-btn{ margin-top:1.25rem; }
+.apply-form-btn.is-pending{
+  display:inline-flex; padding:0.875rem 1.75rem; border-radius:0.5rem; background:var(--gray-200);
+  color:var(--gray-600); font-weight:700; cursor:not-allowed;
+}
+.apply-center{ margin:0 auto 1.5rem; text-align:left; }
+.apply-paper-actions{ margin:0 auto; }
+.apply-link{ color:var(--blue-600); text-decoration:underline; }
+.apply-link:hover{ color:#1d4ed8; }
+
+/* 技能認定ページ上部：ボタン2つの並び */
+.cert-top-buttons{ display:flex; flex-wrap:wrap; gap:0.75rem; justify-content:center; }
+.cert-apply-btn{ background:#9b1c1c; }
+.cert-apply-btn:hover{ background:#7f1d1d; }
+.cert-apply-link{ margin:0 auto 3rem; }
+/* 試験申込ページの見出し：スマホでは自動で縮小（各行は改行可） */
+.apply-title{ font-size:min(2.25rem, calc((100vw - 3rem) / 15.5)); }
+/* 料金表：スマホで見出しセルを折り返し、料金列が隠れないようにする */
+.tech-table-mid .cert-th-left{ white-space:normal; }
+.tech-table-mid td{ white-space:nowrap; }
+/* Webフォーム見出し：2行目に赤字で対象者を明示（見出しと同じ大きさ）。スマホでは各行が1行に収まるよう自動縮小 */
+.apply-web-title{ font-size:min(2.25rem, calc((100vw - 3rem) / 14.5)); }
+.apply-gmail-note{ display:block; color:#9b1c1c; }
+/* Web申込ボタン：Web申込／Gmailのアドレスをお持ちの方／新しいタブ の3点が分かる大きなボタン */
+.apply-web-btn{
+  display:inline-flex; flex-direction:column; align-items:center; gap:0.25rem;
+  margin-top:1.25rem; padding:1rem 2.5rem; border-radius:0.75rem;
+  background:#9b1c1c; color:#fff; box-shadow:0 6px 16px -6px rgba(127,29,29,0.5);
+  transition:background-color .2s, transform .2s;
+}
+.apply-web-btn:hover{ background:#7f1d1d; transform:translateY(-1px); }
+.apply-web-btn:focus-visible{ outline:3px solid #fca5a5; outline-offset:3px; }
+.apply-web-btn-main{ display:inline-flex; align-items:center; gap:0.5rem; font-size:1.375rem; font-weight:700; line-height:1.3; }
+.apply-web-btn-sub{ font-size:1rem; font-weight:700; background:#fff; color:#9b1c1c; border-radius:9999px; padding:0.125rem 0.875rem; }
+.apply-web-btn-tab{ font-size:0.8125rem; opacity:0.9; }
+@media (prefers-reduced-motion: reduce){ .apply-web-btn{ transition:none; } .apply-web-btn:hover{ transform:none; } }
+/* 同意の確認（Web申込ボタンの前）。同意するまでボタンは灰色で押せない */
+.apply-consent{ margin:1.25rem auto 0; max-width:40rem; padding:1rem 1.25rem; background:#fff; border:2px solid #9b1c1c; border-radius:0.75rem; text-align:left; }
+.apply-consent-lead{ display:flex; align-items:flex-start; gap:0.625rem; margin:0; line-height:1.7; }
+.apply-consent-lead + .apply-consent-lead{ margin-top:0.625rem; }
+.apply-consent-step{ flex:none; display:inline-flex; align-items:center; justify-content:center; width:1.625rem; height:1.625rem; margin-top:0.1rem; border-radius:9999px; background:#9b1c1c; color:#fff; font-size:0.875rem; font-weight:700; }
+.apply-consent-check{ display:inline-flex; align-items:center; gap:0.5rem; font-weight:700; cursor:pointer; }
+.apply-consent-check input{ width:1.25rem; height:1.25rem; accent-color:#9b1c1c; cursor:pointer; }
+.apply-consent-check input:disabled{ cursor:not-allowed; }
+.apply-consent-check:has(input:disabled){ color:var(--gray-500); cursor:not-allowed; }
+.apply-consent-hint{ margin:0.625rem 0 0; font-size:0.875rem; color:#9b1c1c; }
+.apply-web-btn.is-locked{ background:#9ca3af; box-shadow:none; cursor:not-allowed; }
+.apply-web-btn.is-locked:hover{ background:#9ca3af; transform:none; }
+.apply-web-btn.is-locked .apply-web-btn-sub{ color:#6b7280; }
+@media (max-width:640px){
+  .apply-web-btn{ padding:1rem 1.25rem; max-width:100%; }
+  .apply-web-btn-sub{ white-space:nowrap; font-size:min(1rem, calc((100vw - 8.5rem) / 14)); }
+}

@@ -554,14 +554,14 @@ a { text-decoration: none; color: inherit; }
   width:100%; border:1px solid var(--gray-200); border-radius:0.5rem;
   background:#fff; overflow:hidden;
 }
-.contact-embed-frame iframe{ display:block; width:100%; min-height:1200px; border:0; }
+.contact-embed-frame iframe{ display:block; width:100%; min-height:1550px; border:0; }
 
 /* ===== 資料DLフォーム：Googleフォーム埋め込み ===== */
 .dlform-embed-frame{
   width:100%; border:1px solid var(--gray-200); border-radius:0.5rem;
   background:#fff; overflow:hidden; margin-top:1.5rem;
 }
-.dlform-embed-frame iframe{ display:block; width:100%; min-height:1513px; border:0; }
+.dlform-embed-frame iframe{ display:block; width:100%; min-height:1850px; border:0; }
 
 
 /* ===== News detail page ===== */
@@ -603,3 +603,48 @@ a { text-decoration: none; color: inherit; }
 
 /* 余白ユーティリティ（旧: style="margin-top:1.5rem"） */
 .mt-lg{ margin-top:1.5rem; }
+
+/* ==========================================================================
+   2026年12月 追加：技能認定タブ・トップに戻るボタン
+   ========================================================================== */
+
+/* メニューが8項目（技能認定・試験申込を追加）になったため：
+   ・1024〜1199px：横並びに収まらないので、スマホと同じハンバーガーメニューにする
+   ・1200px以上　：項目内で改行させず、間隔を詰めて1行に収める */
+@media (min-width:1024px) and (max-width:1199px){
+  .nav-links{ display:none; }
+  .nav-mobile-toggle{ display:block; }
+  .nav .mobile-menu.open{ display:flex !important; }
+}
+@media (min-width:1200px){
+  .nav-links{ gap:0.25rem; }
+  .nav-link{ white-space:nowrap; padding:0.5rem 0.625rem; }
+}
+@media (min-width:1200px) and (max-width:1279px){
+  .nav-link{ padding:0.5rem 0.5rem; font-size:0.9375rem; }
+}
+
+/* トップに戻るボタン（script.js で全ページに自動追加） */
+.back-to-top{
+  position:fixed; z-index:45;
+  right:max(1rem, env(safe-area-inset-right));
+  bottom:max(1rem, env(safe-area-inset-bottom));
+  width:3.25rem; height:3.25rem; border-radius:9999px; border:2px solid #fff;
+  background:var(--blue-900); color:#fff; cursor:pointer;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0;
+  box-shadow:0 6px 16px -4px rgba(15,23,42,0.45);
+  opacity:0; visibility:hidden; transform:translateY(12px);
+  transition:opacity .25s, transform .25s, visibility .25s, background-color .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.back-to-top.is-visible{ opacity:1; visibility:visible; transform:translateY(0); }
+.back-to-top:hover{ background:var(--blue-950); }
+.back-to-top:focus-visible{ outline:3px solid var(--blue-400); outline-offset:2px; }
+.back-to-top svg{ margin-top:-2px; }
+.back-to-top-label{ font-size:0.625rem; font-weight:700; line-height:1; letter-spacing:0.05em; margin-top:-1px; }
+@media (min-width:768px){
+  .back-to-top{ right:2rem; bottom:2rem; width:3.5rem; height:3.5rem; }
+}
+@media (prefers-reduced-motion: reduce){
+  .back-to-top{ transition:none; transform:none; }
+}

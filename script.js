@@ -90,11 +90,11 @@
     var DOCS = {
       catalog: {
         name: 'カタログ',
-        form: 'https://docs.google.com/forms/d/e/1FAIpQLSeoygHRSfJfextdIWXkahhlxCnXbsU0lA60n5s3N59_Gw-z_Q/viewform?embedded=true'
+        form: 'https://docs.google.com/forms/d/e/1FAIpQLSd3x-mPwaFRWJ7bkYz-P_41s5ILUlvMW8s80McG2ee52lxXhg/viewform?embedded=true'
       },
       gijutsu: {
         name: '技術資料',
-        form: 'https://docs.google.com/forms/d/e/1FAIpQLSdiwCZtNZxs36KCl38lHOhsA7Jric7Q8aEqeq6zRAttUSKlqA/viewform?embedded=true'
+        form: 'https://docs.google.com/forms/d/e/1FAIpQLSeaAwJjTINU3RhYjCA6dSEZ7EgUWWW2AX7CB5UudkKIMJ1sog/viewform?embedded=true'
       }
     };
     // 旧リンク（?doc=pamphlet / ?doc=manual）も受け付ける
@@ -112,5 +112,122 @@
     var targetName = document.getElementById('targetName');
     if (targetName) { targetName.textContent = doc.name; }
     dlFrame.src = doc.form;
+  }
+
+  /* ------------------------------------------------------------------
+     5. 「技能認定」ページへのリンクを全ページに追加（2026年12月 追加）
+        上部メニュー・スマホ用メニュー・フッターの「施工事例」の右に
+        「技能認定」を差し込む。HTMLを1ページずつ直さなくて済むように
+        ここでまとめて行う。すでにリンクがあるページ（certification.html）
+        では何もしない。news/ 配下のページでは ../ 付きのパスになる。
+     ------------------------------------------------------------------ */
+  var CERT_PAGE = 'certification.html';
+  var CERT_LABEL = '技能認定';
+  var isCertPage = /(^|\/)certification\.html$/.test(location.pathname);
+
+  [
+    { box: '.nav-links', link: 'nav-link' },
+    { box: '#mobileMenu', link: 'mobile-link' },
+    { box: '.footer-links', link: 'footer-link' }
+  ].forEach(function (t) {
+    var box = document.querySelector(t.box);
+    if (!box) { return; }
+    var links = box.querySelectorAll('a.' + t.link);
+    var projects = null;
+    for (var i = 0; i < links.length; i++) {
+      var href = links[i].getAttribute('href') || '';
+      if (/(^|\/)certification\.html$/.test(href)) { return; } // 既にある
+      if (/(^|\/)projects\.html$/.test(href)) { projects = links[i]; }
+    }
+    if (!projects) { return; }
+
+    var a = document.createElement('a');
+    a.className = t.link + (isCertPage && t.link === 'nav-link' ? ' active' : '');
+    a.setAttribute('href', projects.getAttribute('href').replace(/projects\.html$/, CERT_PAGE));
+    a.textContent = CERT_LABEL;
+    projects.parentNode.insertBefore(a, projects.nextSibling);
+  });
+
+  /* ------------------------------------------------------------------
+     6. 「トップに戻る」ボタン（2026年12月 追加）
+        少しスクロールすると画面右下に表示され、押すとページ先頭へ戻る。
+        ボタンはここで作るので、各ページのHTMLには何も書かなくてよい。
+     ------------------------------------------------------------------ */
+  var toTop = document.createElement('button');
+  toTop.type = 'button';
+  toTop.className = 'back-to-top';
+  toTop.setAttribute('aria-label', 'ページの先頭へ戻る');
+  toTop.setAttribute('title', 'ページの先頭へ戻る');
+  toTop.innerHTML =
+    '<svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">' +
+    '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/></svg>' +
+    '<span class="back-to-top-label">TOP</span>';
+  document.body.appendChild(toTop);
+
+  var toTopTicking = false;
+  var updateToTop = function () {
+    toTop.classList.toggle('is-visible', window.pageYOffset > 400);
+    toTopTicking = false;
+  };
+  window.addEventListener('scroll', function () {
+    if (!toTopTicking) {
+      toTopTicking = true;
+      window.requestAnimationFrame(updateToTop);
+    }
+  }, { passive: true });
+  updateToTop();
+
+  toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+  });
+
+  /* ------------------------------------------------------------------
+     7. 試験申込ページ：同意するまで「Web申込」ボタンを押せなくする（2026年12月 追加）
+        ① 「個人情報・免責事項・著作権」のリンクを開く → チェックボックスが押せる
+        ② チェックする → Web申込ボタンが押せる
+        apply.html にだけ該当の要素があるので、ほかのページでは何もしない。
+     ------------------------------------------------------------------ */
+  var consentLink = document.getElementById('apply-consent-link');
+  var consentCheck = document.getElementById('apply-consent-check');
+  var consentHint = document.getElementById('apply-consent-hint');
+  var webBtn = document.getElementById('apply-web-btn');
+  if (consentLink && consentCheck && webBtn) {
+    var formHref = webBtn.getAttribute('href');
+    var OPENED_KEY = 'fjsb-consent-opened';
+    var wasOpened = false;
+    try { wasOpened = window.sessionStorage.getItem(OPENED_KEY) === '1'; } catch (e) { wasOpened = false; }
+
+    var setButton = function () {
+      if (consentCheck.checked) {
+        webBtn.setAttribute('href', formHref);
+        webBtn.classList.remove('is-locked');
+        webBtn.removeAttribute('aria-disabled');
+        webBtn.removeAttribute('title');
+      } else {
+        webBtn.removeAttribute('href');           // href が無いと押せない・Tabでも止まらない
+        webBtn.classList.add('is-locked');
+        webBtn.setAttribute('aria-disabled', 'true');
+        webBtn.setAttribute('title', '上の「内容を確認し、同意します」にチェックすると押せます');
+      }
+    };
+    var enableCheck = function () {
+      consentCheck.disabled = false;
+      if (consentHint) consentHint.hidden = true;
+    };
+
+    consentCheck.checked = false;
+    consentCheck.disabled = !wasOpened;
+    if (consentHint) consentHint.hidden = wasOpened;
+    setButton();
+
+    consentLink.addEventListener('click', function () {
+      try { window.sessionStorage.setItem(OPENED_KEY, '1'); } catch (e) { /* 保存できなくても続行 */ }
+      enableCheck();
+    });
+    consentLink.addEventListener('auxclick', function () {  // ホイールクリックで開いた場合も同じ扱い
+      try { window.sessionStorage.setItem(OPENED_KEY, '1'); } catch (e) { /* 保存できなくても続行 */ }
+      enableCheck();
+    });
+    consentCheck.addEventListener('change', setButton);
   }
 })();
