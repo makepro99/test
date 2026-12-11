@@ -6,7 +6,7 @@
 <!-- テスト公開中のため検索エンジンにインデックスさせない。本番公開時にこの1行を削除する -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; frame-src https://docs.google.com; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; frame-src 'self' https://docs.google.com; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>試験申込｜摩擦接合用スタッドボルト研究会</title>
 <link rel="stylesheet" href="style.css">
@@ -185,12 +185,23 @@
         <h2 class="section-title tech-anchor apply-web-title reveal" id="web-form">Webフォームで申し込む<span class="apply-gmail-note">Gmailのアドレスをお持ちの方</span></h2>
         <div class="apply-form-box reveal">
           <p>振込と書類の準備ができたら、下のボタンからWebフォームを開いてお申し込みください。フォームは新しいタブで開きます。</p>
-          <!-- 同意の確認：リンク先を開く（同じタブ） → 戻る → チェック → Web申込ボタンが押せる（script.js の 7. と 8.） -->
+          <!-- 同意の確認：リンクを押すとポップアップで表示 → 閉じる → チェック → Web申込ボタンが押せる（script.js の 7.・8.） -->
           <div class="apply-consent" id="apply-consent">
-            <p class="apply-consent-lead"><span class="apply-consent-step">1</span><span>お申し込みの前に、<a class="apply-link" id="apply-consent-link" href="privacy.html?from=apply">個人情報・免責事項・著作権</a>のページをご確認ください。確認後は、そのページの「試験申込に戻る」ボタンでこのページに戻れます。</span></p>
+            <p class="apply-consent-lead"><span class="apply-consent-step">1</span><span>お申し込みの前に、<a class="apply-link" id="apply-consent-link" href="privacy.html?from=apply">個人情報・免責事項・著作権</a>をご確認ください（このページの上に表示されます）。</span></p>
             <p class="apply-consent-lead"><span class="apply-consent-step">2</span><label class="apply-consent-check" for="apply-consent-check"><input type="checkbox" id="apply-consent-check"> 内容を確認し、同意します</label></p>
-            <p class="apply-consent-hint" id="apply-consent-hint" hidden>※ 1 のページを開くと、チェックできるようになります。チェックすると、Web申込のボタンが押せるようになります。</p>
+            <p class="apply-consent-hint" id="apply-consent-hint" hidden>※ 1 の内容を開くと、チェックできるようになります。チェックすると、Web申込のボタンが押せるようになります。</p>
           </div>
+          <!-- 個人情報・免責事項・著作権のポップアップ（script.js の 7.）。中身は privacy.html をそのまま表示する -->
+          <dialog class="privacy-dialog" id="privacy-dialog" aria-labelledby="privacy-dialog-title">
+            <div class="privacy-dialog-head">
+              <p class="privacy-dialog-title" id="privacy-dialog-title">個人情報・免責事項・著作権</p>
+              <button type="button" class="privacy-dialog-x" data-close aria-label="閉じる">×</button>
+            </div>
+            <iframe class="privacy-dialog-frame" id="privacy-dialog-frame" title="個人情報・免責事項・著作権" src="about:blank"></iframe>
+            <div class="privacy-dialog-foot">
+              <button type="button" class="privacy-dialog-close" data-close>確認して閉じる</button>
+            </div>
+          </dialog>
           <!-- Googleフォーム（回答用URL）。フォームを作り直した場合はこの href を差し替える -->
           <a class="apply-web-btn" id="apply-web-btn" href="https://docs.google.com/forms/d/15w2cwWMXs2ub1SJvNjq0O-pAHLQbKJPpQxMOQDIw9wM/viewform" target="_blank" rel="noopener noreferrer">
             <span class="apply-web-btn-main">

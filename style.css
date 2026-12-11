@@ -660,3 +660,11 @@ a { text-decoration: none; color: inherit; }
 .return-note{ margin:0 0 1rem; line-height:1.7; color:#7f1d1d; font-weight:600; }
 .return-btn{ display:inline-flex; align-items:center; gap:0.375rem; padding:0.875rem 1.75rem; border-radius:0.5rem; background:#9b1c1c; color:#fff; font-weight:700; text-decoration:none; transition:background-color .2s; }
 .return-btn:hover{ background:#7f1d1d; color:#fff; }
+
+/* 個人情報ページをポップアップ（iframe）内で表示するとき：本文だけにする（script.js の 8.） */
+.is-embed .header, .is-embed .test-banner, .is-embed .page-header, .is-embed .footer, .is-embed .back-to-top{ display:none !important; }
+.is-embed .main{ padding-top:0; }
+.is-embed .section{ padding:1.5rem 0; }
+.is-embed .reveal{ opacity:1; transform:none; transition:none; }
+.is-embed .block{ margin-bottom:2rem; }
+.is-embed .content-title{ font-size:1.25rem; margin-bottom:0.75rem; }

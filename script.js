@@ -224,10 +224,30 @@
     if (consentHint) consentHint.hidden = wasOpened;
     setButton();
 
-    consentLink.addEventListener('click', function () {
+    // 個人情報ページはポップアップ（<dialog>）で表示する。使えないブラウザでは、同じタブで開く（8. の「試験申込に戻る」で戻れる）
+    var dialog = document.getElementById('privacy-dialog');
+    var frame = document.getElementById('privacy-dialog-frame');
+    var canDialog = !!(dialog && frame && typeof dialog.showModal === 'function') && window.location.protocol !== 'file:';  // PC内のファイルを直接開いたときは iframe が使えないため同じタブで開く
+    consentLink.addEventListener('click', function (ev) {
       try { window.sessionStorage.setItem(OPENED_KEY, '1'); } catch (e) { /* 保存できなくても続行 */ }
       enableCheck();
+      if (!canDialog) return;
+      ev.preventDefault();
+      if (frame.getAttribute('src') === 'about:blank') frame.setAttribute('src', 'privacy.html?embed=1');
+      dialog.showModal();
+      document.documentElement.classList.add('is-dialog-open');
     });
+    if (canDialog) {
+      var closeDialog = function () { dialog.close(); };
+      Array.prototype.forEach.call(dialog.querySelectorAll('[data-close]'), function (btn) {
+        btn.addEventListener('click', closeDialog);
+      });
+      dialog.addEventListener('click', function (ev) { if (ev.target === dialog) closeDialog(); });  // 外側（暗い部分）を押しても閉じる
+      dialog.addEventListener('close', function () {
+        document.documentElement.classList.remove('is-dialog-open');
+        consentCheck.focus();
+      });
+    }
     consentLink.addEventListener('auxclick', function () {  // ホイールクリックで開いた場合も同じ扱い
       try { window.sessionStorage.setItem(OPENED_KEY, '1'); } catch (e) { /* 保存できなくても続行 */ }
       enableCheck();
@@ -235,14 +255,17 @@
     consentCheck.addEventListener('change', setButton);
   }
   /* ------------------------------------------------------------------
-     8. 個人情報ページ：試験申込ページから来たときだけ「試験申込に戻る」ボタンを出す（2026年12月 追加）
+     8. 個人情報ページ：ポップアップ内では本文だけ表示。ポップアップが使えず同じタブで来たときは「試験申込に戻る」ボタンを出す（2026年12月 追加）
         apply.html の同意リンクは同じタブで privacy.html?from=apply を開く。
         戻ると、7. の sessionStorage により「同意します」にチェックできる状態になっている。
      ------------------------------------------------------------------ */
+  // ポップアップ（iframe）の中で表示されたときは、ヘッダー・フッターなどを隠して本文だけにする
+  var isEmbed = /[?&]embed=1(&|$)/.test(window.location.search);
+  if (isEmbed) document.documentElement.classList.add('is-embed');
   var fromApply = false;
   try { fromApply = new URLSearchParams(window.location.search).get('from') === 'apply'; } catch (e) { fromApply = /[?&]from=apply(&|$)/.test(window.location.search); }
   var privacyBox = document.querySelector('.privacy-page .container-narrow');
-  if (fromApply && privacyBox) {
+  if (fromApply && !isEmbed && privacyBox) {
     var makeReturn = function (extraClass) {
       var bar = document.createElement('div');
       bar.className = 'return-bar ' + extraClass;
