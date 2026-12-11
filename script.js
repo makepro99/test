@@ -234,4 +234,31 @@
     });
     consentCheck.addEventListener('change', setButton);
   }
+  /* ------------------------------------------------------------------
+     8. 個人情報ページ：試験申込ページから来たときだけ「試験申込に戻る」ボタンを出す（2026年12月 追加）
+        apply.html の同意リンクは同じタブで privacy.html?from=apply を開く。
+        戻ると、7. の sessionStorage により「同意します」にチェックできる状態になっている。
+     ------------------------------------------------------------------ */
+  var fromApply = false;
+  try { fromApply = new URLSearchParams(window.location.search).get('from') === 'apply'; } catch (e) { fromApply = /[?&]from=apply(&|$)/.test(window.location.search); }
+  var privacyBox = document.querySelector('.privacy-page .container-narrow');
+  if (fromApply && privacyBox) {
+    var makeReturn = function (extraClass) {
+      var bar = document.createElement('div');
+      bar.className = 'return-bar ' + extraClass;
+      var a = document.createElement('a');
+      a.className = 'return-btn';
+      a.href = 'apply.html#web-form';
+      a.innerHTML = '<svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>試験申込に戻る';
+      bar.appendChild(a);
+      return bar;
+    };
+    var note = document.createElement('p');
+    note.className = 'return-note';
+    note.textContent = '内容をご確認のうえ、「試験申込に戻る」を押して、申込ページで「内容を確認し、同意します」にチェックしてください。';
+    var topBar = makeReturn('return-bar-top');
+    topBar.insertBefore(note, topBar.firstChild);
+    privacyBox.insertBefore(topBar, privacyBox.firstChild);
+    privacyBox.appendChild(makeReturn('return-bar-bottom'));
+  }
 })();
